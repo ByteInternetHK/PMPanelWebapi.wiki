@@ -7,7 +7,7 @@
 GET /api/users
 
 |参数名称|参数类型|是否必须|备注|
-|----|----|----|----|
+|:----:|:----:|:----:|:----:|
 |key|string|true|对接key|
 |nodeId|number|true|节点id|
 |all|boolean|false|是否请求所有用户数据|
@@ -58,7 +58,7 @@ POST /api/users
 > 考虑将其合并为 GET /api/{type}
 
 |参数名称|参数类型|是否必须|备注|
-|----|----|----|----|
+|:----:|:----:|:----:|:----:|
 |key|string|true|对接key|
 |nodeId|number|true|节点id|
 
