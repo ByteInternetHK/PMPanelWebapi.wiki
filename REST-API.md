@@ -73,8 +73,6 @@ type为以下值
 |:----:|:----:|:----:|:----:|
 |type|string|true|节点类型,类型见下方|
 |nodeId|number|true|节点id|
-|up|number|true|本次上传流量|
-|down|number|true|本次下载流量|
 |users|list|true|本次用户流量,类型见下方|
 
 type为以下值
