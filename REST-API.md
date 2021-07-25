@@ -37,10 +37,9 @@ type为以下值
     "data": {
         "addOrUpdate": [
             {
-                "passwd": "N4NLCNR4",
                 "speedlimit": 0,
                 "id": 1,
-                "uuid": "f82e2d2b-d31f-3d23-85d2-dfd6ac964581"
+                "passwd": "f82e2d2b-d31f-3d23-85d2-dfd6ac964581"
             }
         ],
         "delete": [
