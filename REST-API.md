@@ -33,7 +33,7 @@ type为以下值
 返回参数格式参考如下
 ```json
 {
-    "ret": 1,
+    "ret": 200,
     "data": {
         "addOrUpdate": [
             {
