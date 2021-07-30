@@ -86,3 +86,4 @@ users的json为以下格式
 |id|number|true|用户id|
 |up|number|true|本次上传流量|
 |down|number|true|本次下载流量|
+|ip|string|true|本次连接ip|
