@@ -19,7 +19,82 @@ type为以下值
 - v2ray
 - trojan
 
-返回值根据具体的节点类型有不同字段返回值
+请求参数格式参考如下
+```json
+{
+    "type": "ss",
+    "nodeId": 1
+}
+```
+
+返回值根据具体的节点类型有不同字段返回值,分别返回如下格式
+> ss
+```json
+{
+    "ret": 200,
+    "data": {
+        "method": "aes-256-gcm",
+        "id": 1,
+        "name": "test_ss",
+        "outServer": "test.ss.com",
+        "outPort": 8080,
+        "subServer": "test.ss.com",
+        "subPort": 8080,
+        "trafficRate": 1.0,
+        "clazz": 1,
+        "speedlimit": 0,
+        "heartbeat": "2021-07-30 21:15:23",
+        "flag": true
+    }
+}
+```
+
+> v2ray
+```json
+{
+    "ret": 200,
+    "data": {
+        "alterId": 2,
+        "network": "ws",
+        "security": "none",
+        "host": "www.iqiyi.com",
+        "path": "/video",
+        "id": 1,
+        "name": "test_v2ray",
+        "outServer": "test.v2ray.com",
+        "outPort": 443,
+        "subServer": "test.v2ray.com",
+        "subPort": 443,
+        "trafficRate": 1.0,
+        "clazz": 1,
+        "speedlimit": 0,
+        "heartbeat": "2021-07-25 22:10:19",
+        "flag": true
+    }
+}
+```
+
+> trojan
+
+```json
+{
+    "ret": 200,
+    "data": {
+        "grpc": false,
+        "id": 1,
+        "name": "test_trojan",
+        "outServer": "test.trojan.com",
+        "outPort": 443,
+        "subServer": "test.trojan.com",
+        "subPort": 443,
+        "trafficRate": 1.0,
+        "clazz": 1,
+        "speedlimit": 0,
+        "heartbeat": "2021-07-30 20:38:53",
+        "flag": true
+    }
+}
+```
 
 ### 获取用户接口
 > GET /api/users
@@ -30,6 +105,15 @@ type为以下值
 |nodeId|number|true|节点id|
 |all|boolean|false|是否请求所有用户数据|
 
+请求参数格式参考如下
+```json
+{
+    "type": "trojan",
+    "nodeId": 1,
+    "all": false
+}
+```
+
 返回参数格式参考如下
 ```json
 {
@@ -37,14 +121,19 @@ type为以下值
     "data": {
         "addOrUpdate": [
             {
+                "passwd": "ed53a867-6d63-3884-bd0c-bd72680eda70",
                 "speedlimit": 0,
-                "id": 1,
-                "passwd": "f82e2d2b-d31f-3d23-85d2-dfd6ac964581"
+                "id": 1
+            },
+            {
+                "passwd": "cd0b7da0-9353-3a26-a2a3-e14e868a2304",
+                "speedlimit": 0,
+                "id": 2
             }
         ],
         "delete": [
             {
-                "id": 1
+                "id": 3
             }
         ]
     }
@@ -60,6 +149,35 @@ type为以下值
 |:----:|:----:|:----:|:----:|
 |type|string|true|节点类型|
 |nodeId|number|true|节点id|
+
+请求参数格式参考如下
+```json
+{
+    "type": "ss",
+    "nodeId": 1
+}
+```
+
+返回参数格式参考如下
+```json
+{
+    "ret": 200,
+    "data": [
+        {
+            "id": 1,
+            "name": "test1",
+            "regex": "test1",
+            "type": 1
+        },
+        {
+            "id": 2,
+            "name": "test2",
+            "regex": "test2",
+            "type": 1
+        }
+    ]
+}
+```
 
 ---
 
@@ -87,3 +205,27 @@ users的json为以下格式
 |up|number|true|本次上传流量|
 |down|number|true|本次下载流量|
 |ip|string|true|本次连接ip|
+
+请求参数格式参考如下
+```json
+{
+    "type": "ss",
+    "nodeId": 1,
+    "users": [
+        {
+            "id": 1,
+            "up": 1024,
+            "down": 1024,
+            "ip": "1.1.1.1"
+        }
+    ]
+}
+```
+
+返回参数参考如下
+```
+{
+    "ret": 200,
+    "data": {}
+}
+```
