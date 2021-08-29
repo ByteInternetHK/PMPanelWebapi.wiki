@@ -1,4 +1,4 @@
-> 全部接口均以json格式传输
+> 全部接口GET请求参数均为url params 参数, & 拼接， POST请求均以json格式传输
 <br>参数均以小驼峰方式命名
 <br>对接的节点key需携带在header中的key字段
 
