@@ -20,12 +20,7 @@ type为以下值
 - trojan
 
 请求参数格式参考如下
-```json
-{
-    "type": "ss",
-    "nodeId": 1
-}
-```
+?type=ss&nodeId=1
 
 返回值根据具体的节点类型有不同字段返回值,分别返回如下格式
 > ss
@@ -106,13 +101,7 @@ type为以下值
 |all|boolean|false|是否请求所有用户数据|
 
 请求参数格式参考如下
-```json
-{
-    "type": "trojan",
-    "nodeId": 1,
-    "all": false
-}
-```
+?type=trojan&nodeId=1&all=true
 
 返回参数格式参考如下
 ```json
@@ -151,12 +140,7 @@ type为以下值
 |nodeId|number|true|节点id|
 
 请求参数格式参考如下
-```json
-{
-    "type": "ss",
-    "nodeId": 1
-}
-```
+?type=ss&nodeId=1
 
 返回参数格式参考如下
 ```json
