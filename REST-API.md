@@ -168,7 +168,7 @@ type为以下值
 
 ---
 
-### 上报节点流量接口
+### 上报流量接口
 此接口需根据具体后端去请求对应类型的接口
 
 > POST /api/traffic
@@ -203,6 +203,53 @@ users的json为以下格式
             "id": 1,
             "up": 1024,
             "down": 1024,
+            "ip": "1.1.1.1"
+        }
+    ]
+}
+```
+
+返回参数参考如下
+```
+{
+    "ret": 200,
+    "data": {}
+}
+```
+
+---
+
+
+### 上报在线IP接口
+
+> POST /api/online
+
+|参数名称|参数类型|是否必须|备注|
+|:----:|:----:|:----:|:----:|
+|type|string|true|节点类型,类型见下方|
+|nodeId|number|true|节点id|
+|onlines|list|true|本次用户在线ip,类型见下方|
+
+type为以下值
+- ss
+- v2ray
+- trojan
+
+onlines的json为以下格式
+
+|参数名称|参数类型|是否必须|备注|
+|:----:|:----:|:----:|:----:|
+|user_id|number|true|用户id|
+|ip|string|true|本次连接ip|
+
+请求参数格式参考如下
+```json
+{
+    "type": "ss",
+    "nodeId": 1,
+    "onlines": [
+        {
+            "user_id": 1,
             "ip": "1.1.1.1"
         }
     ]
