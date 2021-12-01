@@ -99,35 +99,51 @@ type为以下值
 |:----:|:----:|:----:|:----:|
 |type|string|true|节点类型|
 |nodeId|number|true|节点id|
-|all|boolean|false|是否请求所有用户数据|
 
 请求参数格式参考如下
 
-?type=trojan&nodeId=1&all=true
+?type=trojan&nodeId=1
 
 返回参数格式参考如下
 ```json
 {
     "ret": 200,
-    "data": {
-        "addOrUpdate": [
-            {
-                "passwd": "ed53a867-6d63-3884-bd0c-bd72680eda70",
-                "speedlimit": 0,
-                "id": 1
-            },
-            {
-                "passwd": "cd0b7da0-9353-3a26-a2a3-e14e868a2304",
-                "speedlimit": 0,
-                "id": 2
-            }
-        ],
-        "delete": [
-            {
-                "id": 3
-            }
-        ]
-    }
+    "data": [
+        {
+            "id":1,
+            "clazz":5,
+            "enable":true,
+            "expireIn":"2031-08-31 23:59:59",
+            "t":1633683659,
+            "u":6516995017,
+            "d":73620303942,
+            "p":78014010057,
+            "transferEnable":1099511627776,
+            "passwd":"a1516dd5-45b3-347b-a2f8-c49cb9236add",
+            "nodeSpeedlimit":500,
+            "nodeConnector":0,
+            "nodeGroup":0,
+            "lastUsedDate":"2021-10-08 17:01:00",
+            "isAdmin":1
+        },
+        {
+            "id":2,
+            "clazz":3,
+            "enable":true,
+            "expireIn":"2030-03-31 23:59:59",
+            "t":1632398085,
+            "u":29706689376,
+            "d":878866551121,
+            "p":906980301676,
+            "transferEnable":10737417166258176,
+            "passwd":"f296be52-0bbd-3114-b44c-51d4c37baf54",
+            "nodeSpeedlimit":0,
+            "nodeConnector":0,
+            "nodeGroup":0,
+            "lastUsedDate":"2021-09-23 19:54:46",
+            "isAdmin":0
+        }
+    ]
 }
 ```
 
